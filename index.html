@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RustFi PisoWiFi</title>
+<meta name="claude:search" content="Marketing landing page for RustFi, coin-operated PisoWiFi vending software for the Orange Pi One, written in Rust. Operator/mission cyberpunk look with a red accent on near-black, a scanline overlay, a grid, hover glitch effects, an outlined-stroke RUSTFI wordmark, count-up stat bands and reveal-on-scroll — matching the bludvikk GitHub portfolio. Explains why compiled Rust beats Python-based PisoWiFi software, shows measured speed and memory, lists features, a 399 peso one-time license with a 7-day free trial, and a Message-on-Facebook button.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070707">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  /* red-on-black operator look from bludvikk.github.io/porfolio */
+  --black:#070707;--white:#f2f2f2;--red:#ff2a3d;--grid:#1a0508;--dash:#5a0d16;
+  --muted:#b7a6a8;--faint:#8a787a;
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --body:"Chakra Petch",system-ui,sans-serif;
+  --mono:"Share Tech Mono",ui-monospace,monospace;
+  --pad-x:clamp(18px,4vw,48px);--pad-y:clamp(56px,8vw,104px);
+  --chamfer:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+  color-scheme:dark;
+}
+*,::before,::after{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+html{background:var(--black)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--black);color:var(--white);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:var(--black)}
+h1,h2,h3,h4{margin:0}
+a{color:var(--white);text-decoration:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.red{color:var(--red)}
+.wrap{max-width:1200px;padding:0 var(--pad-x);margin:0 auto}
+.skip{position:absolute;top:-60px;left:8px;z-index:100;background:var(--red);color:var(--black);font-family:var(--mono);text-transform:uppercase;padding:8px 12px}
+.skip:focus{top:8px}
+
+.scanlines{pointer-events:none;z-index:50;position:fixed;inset:0;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000038 3px,#0000 4px)}
+
+/* glitch hover (nav, buttons, links) */
+.glitch{position:relative}
+.glitch__layer{position:absolute;inset:0;display:flex;align-items:center;gap:inherit;padding:inherit;white-space:nowrap;background:var(--black);color:var(--red);text-shadow:-2px 0 var(--white);opacity:0;pointer-events:none;clip-path:inset(0 0 100%)}
+.btn--primary .glitch__layer,.hud__tag .glitch__layer{background:var(--red);color:var(--black);text-shadow:2px 0 var(--white)}
+.glitch:hover .glitch__layer,.glitch:focus-visible .glitch__layer{opacity:1;animation:1.6s step-end infinite glitch}
+@keyframes glitch{0%{clip-path:inset(12% 0 62%);transform:translate(-6px)}6%{clip-path:inset(58% 0 18%);transform:translate(5px)}12%{clip-path:inset(82% 0 4%);transform:translate(-3px)}18%{clip-path:inset(30% 0 46%);transform:translate(7px)}24%{clip-path:inset(0 0 100%);transform:none}58%{clip-path:inset(44% 0 38%);transform:translate(-5px)}63%{clip-path:inset(6% 0 80%);transform:translate(4px)}68%,to{clip-path:inset(0 0 100%);transform:none}}
+
+.cursor{display:inline-block;width:.6em;height:1em;background:var(--red);vertical-align:-2px;animation:1s step-end infinite blink}
+@keyframes blink{0%,49%{opacity:1}50%,to{opacity:0}}
+
+/* top band + hud */
+.top{position:relative;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px}
+.hud{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--red);font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.hud__left{display:flex;align-items:center;gap:14px}
+.hud__tag{background:var(--red);color:var(--black);padding:4px 8px;font-weight:700}
+.hud__status{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.hud__status::before{content:"";width:8px;height:8px;background:var(--red)}
+.hud__links{display:flex;flex-wrap:wrap;gap:22px;margin:0;padding:0;list-style:none}
+.hud__links a.accent,.hud__links a:hover{color:var(--red)}
+.hud__links a.accent:hover{color:var(--white)}
+
+/* hero */
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:40px 56px;padding:clamp(40px,7vw,88px) 0 clamp(36px,5vw,64px)}
+.hero__main{flex:3 560px;min-width:0;display:flex;flex-direction:column;gap:26px}
+.hero__kicker{margin:0;font-family:var(--mono);letter-spacing:.1em;color:var(--red);text-transform:uppercase;font-size:14px}
+.hero__name{margin:0;display:flex;flex-direction:column;font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.78;letter-spacing:-.01em;font-size:clamp(84px,17vw,224px)}
+.hero__first{color:var(--white);text-shadow:4px 0 0 var(--red)}
+.hero__last{color:#0000;-webkit-text-stroke:2px var(--red)}
+.hero__tagline{margin:0;max-width:30ch;font-size:clamp(19px,2.2vw,26px);font-weight:500;line-height:1.3;text-wrap:pretty}
+.hero__tagline mark{background:var(--red);color:var(--black);padding:0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border:1px solid var(--white);color:var(--white);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:15px;font-weight:600}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.btn--primary{background:var(--red);color:var(--black);border:0;padding:0 26px;font-weight:700;clip-path:var(--chamfer)}
+.btn--primary:hover{background:var(--white);color:var(--black)}
+
+/* id card / spec sheet */
+.idcard{flex:280px;max-width:380px;background:var(--red);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%);padding:1px}
+.idcard__inner{background:var(--black);clip-path:polygon(0 0,calc(100% - 23px) 0,100% 23px,100% 100%,0 100%);display:flex;flex-direction:column;gap:16px;padding:22px 24px 24px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;font-size:14px}
+.idcard__head{display:flex;justify-content:space-between;color:var(--red);font-size:12px}
+.idcard dl{display:flex;flex-direction:column;margin:0}
+.idcard dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--dash)}
+.idcard dl div:last-child{border-bottom:0}
+.idcard dt{color:var(--red)}
+.idcard dd{margin:0;text-align:right}
+@media (width<=599px){.idcard{flex-basis:100%;max-width:none}}
+
+/* red figures band */
+.figures{background:var(--red);color:var(--black)}
+.figures dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 32px;margin:0 auto}
+.figures dl div{display:flex;flex-direction:column;gap:4px;padding:24px 0}
+.figures dt{order:1;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+.figures dd{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(46px,6vw,60px);line-height:.95;font-variant-numeric:tabular-nums}
+
+/* sections */
+.section{padding:var(--pad-y) 0;border-bottom:1px solid var(--red);display:flex;flex-direction:column;gap:28px}
+.section-label{margin:0;font-family:var(--mono);color:var(--red);text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:400}
+.section h2{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.9;font-size:clamp(40px,6.6vw,80px);text-wrap:balance;max-width:18ch}
+.section .sub{margin:-8px 0 4px;color:var(--muted);max-width:62ch}
+
+/* compare them/us */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.col{border:1px solid var(--white);padding:24px;display:flex;flex-direction:column;gap:12px}
+.col--us{border-color:var(--red)}
+.col h3{font-family:var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:var(--faint)}
+.col--us h3{color:var(--red)}
+.col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.col li{display:flex;gap:10px;font-size:15px;line-height:1.5;color:var(--muted)}
+.col li::before{font-family:var(--mono)}
+.col--them li::before{content:"–";color:var(--faint)}
+.col--us li::before{content:"+";color:var(--red)}
+.col--us li{color:var(--white)}
+.plain{border-left:3px solid var(--red);padding:4px 0 4px 20px;color:var(--muted);font-size:15px;line-height:1.6;max-width:70ch}
+.plain b{color:var(--white)}
+
+/* results band (measured) */
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;margin:0;background:var(--red);border:1px solid var(--red)}
+.results div{background:var(--black);display:flex;flex-direction:column;gap:10px;padding:28px}
+.results dd{order:-1;margin:0;font-family:var(--display);font-weight:900;font-size:clamp(48px,6vw,80px);line-height:.85;color:var(--red)}
+.results dt{font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em;font-size:13px;line-height:1.45;color:var(--muted)}
+.measured{margin:0;font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em}
+
+/* feature boxes */
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.box{border:1px solid var(--white);padding:22px;display:flex;flex-direction:column;gap:10px}
+.box h4{font-family:var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--red)}
+.box h4::before{content:"// ";color:var(--dash)}
+.box p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+
+/* steps (white-border cards) */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;counter-reset:s}
+.step{background:var(--white);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);padding:1px}
+.step__in{background:var(--black);clip-path:polygon(0 0,calc(100% - 21px) 0,100% 21px,100% 100%,0 100%);height:100%;padding:22px;display:flex;flex-direction:column;gap:10px;counter-increment:s}
+.step__in::before{content:"0" counter(s);font-family:var(--display);font-weight:900;font-size:34px;line-height:1;color:var(--red)}
+.step__in p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.switch{border-left:3px solid var(--red);padding:4px 0 4px 20px;color:var(--muted);line-height:1.6;max-width:72ch}
+.switch b{color:var(--white)}
+
+/* price */
+.price-wrap{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-start}
+.price-card{flex:320px;max-width:440px;background:var(--red);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%);padding:1px}
+.price-card__in{background:var(--black);clip-path:polygon(0 0,calc(100% - 23px) 0,100% 23px,100% 100%,0 100%);padding:28px}
+.price-card .amt{font-family:var(--display);font-weight:900;font-size:76px;line-height:1;font-variant-numeric:tabular-nums}
+.price-card .amt small{font-size:22px;color:var(--muted)}
+.price-card .once{margin-top:6px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--red)}
+.price-card ul{margin:20px 0 24px;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.price-card li{display:flex;gap:10px;font-size:15px;color:var(--muted)}
+.price-card li::before{content:"▸";color:var(--red)}
+
+/* contact footer */
+.contact{display:flex;flex-direction:column;gap:36px;padding:var(--pad-y) 0 32px}
+.contact__label{margin:0;font-family:var(--mono);color:var(--red);text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.contact__headline{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.84;font-size:clamp(52px,10vw,136px);max-width:14ch}
+.contact__links{display:flex;flex-wrap:wrap;gap:16px 40px;margin:0;padding:0;list-style:none;font-size:clamp(17px,1.9vw,21px);font-weight:600}
+.contact__links a{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px;text-decoration-thickness:2px}
+.contact__links a:hover{color:var(--red)}
+.note{margin:0;font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.03em}
+.contact__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid var(--red);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted)}
+
+/* reveal */
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.js [data-reveal=left]{transform:translate(-56px)}
+.js [data-reveal=right]{transform:translate(56px)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js [data-reveal=wipe]{opacity:1;position:relative;transform:none}
+.js [data-reveal=wipe]::after{content:"";position:absolute;inset:-2px 0;background:var(--black);border-left:2px solid var(--red);transform-origin:100%;transition:transform .75s cubic-bezier(.7,0,.3,1);transition-delay:calc(var(--i,0)*90ms)}
+.js [data-reveal=wipe].in::after{transform:scaleX(0)}
+
+@media (prefers-reduced-motion:reduce){
+  .scanlines{display:none}
+  .cursor{animation:none}
+  .glitch__layer{display:none}
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .js [data-reveal=wipe]::after{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#why">Skip to content</a>
+<div class="scanlines" aria-hidden="true"></div>
+
+<div class="top">
+  <div class="wrap">
+    <nav class="hud" aria-label="Primary">
+      <div class="hud__left"><span class="hud__tag">RUSTFI//PISO</span><span class="hud__status">Status: shipping</span></div>
+      <ul class="hud__links">
+        <li><a class="glitch" href="#why">[01] Why Rust<span class="glitch__layer" aria-hidden="true">[01] Why Rust</span></a></li>
+        <li><a class="glitch" href="#specs">[02] Specs<span class="glitch__layer" aria-hidden="true">[02] Specs</span></a></li>
+        <li><a class="glitch" href="#features">[03] Features<span class="glitch__layer" aria-hidden="true">[03] Features</span></a></li>
+        <li><a class="glitch accent" href="#get">[&gt;] Get it<span class="glitch__layer" aria-hidden="true">[&gt;] Get it</span></a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <div class="hero__main">
+        <p class="hero__kicker">&gt; Vendo firmware loaded_<span class="cursor" aria-hidden="true"></span></p>
+        <h1 class="hero__name"><span class="hero__first">Rust</span><span class="hero__last">Fi</span></h1>
+        <p class="hero__tagline">PisoWiFi software that just runs. <mark>No Python</mark>, nothing to install, nothing to break.</p>
+        <div class="btns">
+          <a class="btn btn--primary glitch" href="https://www.facebook.com/Damseppe/">Message on Facebook ▸<span class="glitch__layer" aria-hidden="true">Message on Facebook ▸</span></a>
+          <a class="btn glitch" href="#get">See the price<span class="glitch__layer" aria-hidden="true">See the price</span></a>
+        </div>
+      </div>
+      <aside class="idcard" aria-label="System">
+        <div class="idcard__inner">
+          <div class="idcard__head"><span>SYS // RUSTFI</span><span>▲ Rust</span></div>
+          <dl>
+            <div><dt>Board</dt><dd>Orange Pi One</dd></div>
+            <div><dt>Program</dt><dd>3.6 MB</dd></div>
+            <div><dt>Memory</dt><dd>~5 MB</dd></div>
+            <div><dt>Trial</dt><dd>7 days</dd></div>
+            <div><dt>License</dt><dd>₱399</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </header>
+  </div>
+</div>
+
+<div class="figures">
+  <dl class="wrap" aria-label="Key figures">
+    <div data-reveal style="--i:0"><dt>₱ one-time license</dt><dd data-count>399</dd></div>
+    <div data-reveal style="--i:1"><dt>Days free trial</dt><dd data-count>7</dd></div>
+    <div data-reveal style="--i:2"><dt>Packages to install</dt><dd data-count>0</dd></div>
+    <div data-reveal style="--i:3"><dt>Program on the card</dt><dd data-count>1</dd></div>
+  </dl>
+</div>
+
+<main class="wrap">
+
+  <section id="why" class="section">
+    <p class="section-label" data-reveal="wipe">[01] // Why Rust</p>
+    <h2 data-reveal>Most PisoWiFi runs on <span class="red">Python.</span> That's the problem.</h2>
+    <p class="sub" data-reveal style="--i:1">Python has to be translated the whole time it runs, and needs its own toolbox installed on the card. RustFi doesn't.</p>
+    <div class="why">
+      <div class="col col--them" data-reveal="left" style="--i:0">
+        <h3>// Python-based software</h3>
+        <ul>
+          <li>An interpreter translates the code while it runs</li>
+          <li>Needs Python and pip packages on the card</li>
+          <li>A missing or updated package can stop the vendo</li>
+          <li>Heavier on a small board, slower to answer</li>
+        </ul>
+      </div>
+      <div class="col col--us" data-reveal="right" style="--i:1">
+        <h3>// RustFi</h3>
+        <ul>
+          <li>Turned into machine code once, before you download it</li>
+          <li>One ready program — no Python, no pip, no install</li>
+          <li>Nothing to break from a bad update</li>
+          <li>Tiny and fast, even on cheap boards and phones</li>
+        </ul>
+      </div>
+    </div>
+    <p class="plain" data-reveal><b>What is machine code?</b> It's the only language your Orange Pi's chip truly understands. RustFi is already in that language when it reaches your card, so it talks straight to the chip — no translator in the middle, no toolbox to set up first.</p>
+  </section>
+
+  <section id="specs" class="section">
+    <p class="section-label" data-reveal="wipe">[02] // Small and fast</p>
+    <h2 data-reveal>Measured on a <span class="red">live vendo.</span></h2>
+    <p class="sub" data-reveal style="--i:1">Real numbers from a RustFi unit running a real shop — not estimates.</p>
+    <dl class="results" data-reveal>
+      <div><dd>~5 MB</dd><dt>Memory used, on a board with 1,000 MB</dt></div>
+      <div><dd>3.6 MB</dd><dt>The whole program, one file, no extras</dt></div>
+      <div><dd>~5 ms</dd><dt>To serve the WiFi page — instant on a phone</dt></div>
+    </dl>
+    <p class="measured" data-reveal>&gt; Measured on an Orange Pi One running a real shop_</p>
+  </section>
+
+  <section id="features" class="section">
+    <p class="section-label" data-reveal="wipe">[03] // What you get</p>
+    <h2 data-reveal>Everything a coin vendo needs.</h2>
+    <p class="sub" data-reveal style="--i:1">Plus the small things that save you complaints.</p>
+    <div class="boxes">
+      <div class="box" data-reveal style="--i:0"><h4>Coins &amp; rates</h4><p>Set any peso-to-time rates. Coins add up on the customer's screen.</p></div>
+      <div class="box" data-reveal style="--i:1"><h4>Vouchers</h4><p>Make and print codes in batches for load-up or promos.</p></div>
+      <div class="box" data-reveal style="--i:2"><h4>Pause &amp; resume</h4><p>Customers pause their time; it can restart by itself after a set time.</p></div>
+      <div class="box" data-reveal style="--i:0"><h4>Speed per customer</h4><p>A fair speed limit for each phone, so one downloader can't hog the line.</p></div>
+      <div class="box" data-reveal style="--i:1"><h4>Anti-tethering</h4><p>Stop one paid phone sharing your WiFi to a whole group by hotspot.</p></div>
+      <div class="box" data-reveal style="--i:2"><h4>Brownout-safe</h4><p>Customers aren't charged for power cuts, and keep their time after a restart.</p></div>
+      <div class="box" data-reveal style="--i:0"><h4>Your look</h4><p>Six theme colours and a poster on the WiFi page — make it yours.</p></div>
+      <div class="box" data-reveal style="--i:1"><h4>One-tap backup</h4><p>Save and restore your rates, vouchers and sales to one file.</p></div>
+      <div class="box" data-reveal style="--i:2"><h4>Safe internet setup</h4><p>Change the internet setting and it undoes itself if it goes wrong.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label" data-reveal="wipe">[04] // Up in minutes</p>
+    <h2 data-reveal>No commands. No SSH.</h2>
+    <p class="sub" data-reveal style="--i:1">The vendo sets itself up, and you finish from your phone.</p>
+    <div class="steps">
+      <div class="step" data-reveal="left" style="--i:0"><div class="step__in"><p>Flash the RustFi card with balenaEtcher.</p></div></div>
+      <div class="step" data-reveal="left" style="--i:1"><div class="step__in"><p>Plug in the internet and the WiFi adapter, power on.</p></div></div>
+      <div class="step" data-reveal="left" style="--i:2"><div class="step__in"><p>Wait a few minutes — it sets itself up and restarts.</p></div></div>
+      <div class="step" data-reveal="left" style="--i:3"><div class="step__in"><p>Open 10.0.0.1 on your phone and finish the setup.</p></div></div>
+    </div>
+    <p class="switch" data-reveal><b>Already running a vendo?</b> If you use an Orange Pi now, you keep your box, coin slot and wiring. Just swap the SD card and message us for a free trial key.</p>
+    <div data-reveal style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:4px">
+      <a class="btn btn--primary glitch" href="https://drive.google.com/file/d/1o7_XrO1A2qZIk4LrMZ0MZm_vZTkB-QIi/view?usp=sharing">Download the SD image ▸<span class="glitch__layer" aria-hidden="true">Download the SD image ▸</span></a>
+      <span style="font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em">~380 MB &middot; Orange Pi One &middot; flash with balenaEtcher &middot; free to try, needs a key to run</span>
+    </div>
+  </section>
+
+  <section id="get" class="section">
+    <p class="section-label" data-reveal="wipe">[05] // Price</p>
+    <h2 data-reveal>One license. <span class="red">No monthly fee.</span></h2>
+    <div class="price-wrap">
+      <div class="price-card" data-reveal="left">
+        <div class="price-card__in">
+          <div class="amt">₱399<small> / vendo</small></div>
+          <div class="once">One-time license</div>
+          <ul>
+            <li>Free 7-day trial key — just ask</li>
+            <li>Pay once, keep it for good</li>
+            <li>Works offline — no server checking on you</li>
+            <li>Tied to your board, so it's yours</li>
+            <li>Free updates while it's early</li>
+          </ul>
+          <a class="btn btn--primary glitch" href="https://www.facebook.com/Damseppe/">Get a license ▸<span class="glitch__layer" aria-hidden="true">Get a license ▸</span></a>
+        </div>
+      </div>
+      <p class="switch" data-reveal="right" style="--i:1">Want to try first? Send your board ID over Facebook and we'll send a free key good for 7 days. To buy, pay by GCash and you get a key that activates the vendo for good — no subscription, and it works even with no internet.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label" data-reveal="wipe">[06] // Straight talk</p>
+    <h2 data-reveal>So you know what you're buying.</h2>
+    <div class="boxes">
+      <div class="box" data-reveal="left" style="--i:0"><h4>New brand</h4><p>RustFi is new, so there are fewer tutorials and groups than the old names — for now. Message us and we'll help you set up.</p></div>
+      <div class="box" data-reveal="right" style="--i:1"><h4>Orange Pi One for now</h4><p>Today's image is for the Orange Pi One. More boards are coming. Ask before you buy hardware for it.</p></div>
+    </div>
+  </section>
+
+  <footer class="contact">
+    <p class="contact__label" data-reveal="wipe">[&gt;] // Open channel</p>
+    <h2 class="contact__headline" data-reveal>Try it free <span class="red">for a week.</span></h2>
+    <ul class="contact__links">
+      <li data-reveal style="--i:0"><a class="glitch" href="https://www.facebook.com/Damseppe/">Message on Facebook<span class="glitch__layer" aria-hidden="true">Message on Facebook</span></a></li>
+    </ul>
+    <div class="contact__bar" data-reveal="wipe"><span>© 2026 RustFi PisoWiFi Software</span><span class="red">End of file_</span></div>
+  </footer>
+
+</main>
+
+<script>
+(() => {
+  const els = document.querySelectorAll('[data-reveal]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count = (el) => {
+    const m = el.textContent.match(/^(\d+)(.*)$/s);
+    if (!m || still || /^[–-]/.test(m[2])) return;
+    const end = +m[1], rest = m[2], t0 = performance.now(), dur = 900;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(end * e) + rest;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const show = (el) => { el.classList.add('in'); el.querySelectorAll('[data-count]').forEach(count); };
+  if (still || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -40px 0px', threshold: 0.12 });
+  els.forEach((el) => io.observe(el));
+})();
+</script>
+</body>
+</html>
