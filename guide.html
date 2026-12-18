@@ -208,6 +208,7 @@ a{color:var(--white);text-decoration:none}
         <li><a class="glitch" href="index.html">[&lt;] Home<span class="glitch__layer" aria-hidden="true">[&lt;] Home</span></a></li>
         <li><a class="glitch" href="#setup">[01] Setup<span class="glitch__layer" aria-hidden="true">[01] Setup</span></a></li>
         <li><a class="glitch" href="#vlan">[02] VLAN<span class="glitch__layer" aria-hidden="true">[02] VLAN</span></a></li>
+        <li><a class="glitch" href="#update">[03] Updates<span class="glitch__layer" aria-hidden="true">[03] Updates</span></a></li>
         <li><a class="glitch accent" href="index.html#get">[&gt;] Get it<span class="glitch__layer" aria-hidden="true">[&gt;] Get it</span></a></li>
       </ul>
     </nav>
@@ -218,7 +219,7 @@ a{color:var(--white);text-decoration:none}
         <p class="hero__tagline" style="max-width:44ch">About 15 minutes, all from your phone. No commands, no SSH.</p>
         <p style="margin:0;color:var(--muted);max-width:64ch">You need an Orange Pi One, a microSD card (8 GB or more), a USB-to-LAN adapter, an access point, and your coin slot already wired.</p>
         <div class="btns">
-          <a class="btn btn--primary glitch" href="https://www.facebook.com/Damseppe/">New version soon: message us ▸<span class="glitch__layer" aria-hidden="true">New version soon: message us ▸</span></a>
+          <a class="btn btn--primary glitch" href="https://drive.google.com/file/d/1sV74vT9MViBzz895iR0L1lvdKnBVA7F2/view?usp=sharing">Download the SD image ▸<span class="glitch__layer" aria-hidden="true">Download the SD image ▸</span></a>
         </div>
       </div>
     </header>
@@ -308,7 +309,7 @@ a{color:var(--white);text-decoration:none}
           <ol>
             <li>The dashboard says the vendo isn't activated yet. Press Enter a key.</li>
             <li>Press Copy board ID.</li>
-            <li>Send it to us on Facebook. We send back a free trial key, or a full key once you've paid.</li>
+            <li>For a free 2-day trial, paste it on the <a href="trial.html" style="color:var(--red)">free trial page</a> and get your key right away. For a full key, send it to us on Facebook once you've paid.</li>
             <li>Paste the key and press Activate. Customers can now pay.</li>
           </ol>
           <p class="plain">A key only works on the board it was made for. Customers who already have time keep it, even if a trial runs out.</p>
@@ -351,6 +352,26 @@ a{color:var(--white);text-decoration:none}
             <li>Reconnect your phone to the WiFi, open <code>10.0.0.1/admin/network</code>, and press Keep within 3 minutes.</li>
           </ol>
           <p class="plain"><b>Wrong ID?</b> Do nothing. After 3 minutes the vendo goes back on its own.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="update" class="section">
+    <p class="section-label">[03] // Updates</p>
+    <h2>Update without reflashing.</h2>
+    <p class="sub">From this version on, you update from the admin page. Your sales, rates and settings stay.</p>
+    <div class="gsteps">
+      <article class="gstep gstep--text">
+        <div>
+          <h3>Install an update</h3>
+          <ol>
+            <li>We send you an update file that ends in <code>.rfu</code>. Save it on your phone.</li>
+            <li>In admin, open Settings and scroll to Software update.</li>
+            <li>Choose the file and press Install update.</li>
+            <li>The vendo restarts by itself in about a minute. Reload the page: it shows the new version.</li>
+          </ol>
+          <p class="plain"><b>Customers paying?</b> The update waits until they finish. Only files signed by RustFi install, so a wrong or damaged file does nothing.</p>
         </div>
       </article>
     </div>
