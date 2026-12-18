@@ -218,7 +218,7 @@ a{color:var(--white);text-decoration:none}
         <p class="hero__tagline" style="max-width:44ch">About 15 minutes, all from your phone. No commands, no SSH.</p>
         <p style="margin:0;color:var(--muted);max-width:64ch">You need an Orange Pi One, a microSD card (8 GB or more), a USB-to-LAN adapter, an access point, and your coin slot already wired.</p>
         <div class="btns">
-          <a class="btn btn--primary glitch" href="https://drive.google.com/file/d/1GMtcVEPnWN1_CZmo0HkWFbzz2NxJbUqT/view?usp=sharing">Download the SD image ▸<span class="glitch__layer" aria-hidden="true">Download the SD image ▸</span></a>
+          <a class="btn btn--primary glitch" href="https://drive.google.com/file/d/1pnlZMXSYFlrh8-fBv28Cw6U3_BVjTPQ9/view?usp=sharing">Download the SD image ▸<span class="glitch__layer" aria-hidden="true">Download the SD image ▸</span></a>
         </div>
       </div>
     </header>
@@ -320,25 +320,37 @@ a{color:var(--white);text-decoration:none}
   </section>
 
   <section id="vlan" class="section">
-    <p class="section-label">[02] // Optional: access points in VLAN mode</p>
-    <h2>Only if your APs use a VLAN.</h2>
-    <p class="sub">Most setups skip this. Use it only if your access points tag customers' traffic with a VLAN ID (for example 22).</p>
+    <p class="section-label">[02] // Optional: VLAN</p>
+    <h2>Only if you use a VLAN.</h2>
+    <p class="sub">Most setups skip this. A new vendo starts with no VLAN, so finish steps 1 to 7 first. Every VLAN change is a 3-minute trial: if you don't press Keep, the vendo goes back on its own, even after a power cut.</p>
     <div class="gsteps">
       <article class="gstep">
         <div>
-          <h3>Set up first, then turn VLAN on</h3>
-          <p>A new vendo listens without a VLAN. So do steps 1 to 7 with the access point's VLAN turned off, or from a laptop plugged into the access point's switch. Then:</p>
+          <h3>VLAN router (PC setup)</h3>
+          <p>Your modem or VLAN router (for example a Huawei fibre modem) is plugged into the Orange Pi's own LAN port, and its customer WiFi uses a VLAN. Set up from your PC on the USB-LAN as usual, then:</p>
           <ol>
-            <li>In admin, open Network. Set Use a VLAN to Yes and type the VLAN ID.</li>
+            <li>In admin, open Network.</li>
+            <li>Type the WiFi's VLAN ID in <b>Customer VLANs on the internet port</b> (for example 23). Have more than one? Separate them with commas.</li>
+            <li>Leave <b>VLAN on the USB-LAN</b> at No (off).</li>
+            <li>Press Try this setting, then press Keep within 3 minutes. Your PC keeps working during the trial.</li>
+          </ol>
+          <p class="plain"><b>Check:</b> connect a phone to the router's WiFi. It should get the vendo's WiFi page.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot"><img src="guide/network-vlan-router.png" alt="Network page with 23 typed in Customer VLANs on the internet port" width="420" height="600" loading="lazy"></figure>
+        </div>
+      </article>
+      <article class="gstep">
+        <div>
+          <h3>Access points in VLAN mode</h3>
+          <p>Your access points plug into the USB-LAN and tag customers' traffic with a VLAN ID (for example 22).</p>
+          <ol>
+            <li>In admin, open Network. Set <b>VLAN on the USB-LAN</b> to VLAN + untagged and type the VLAN ID.</li>
             <li>Press Try this setting.</li>
             <li>Turn the VLAN on in your access point.</li>
             <li>Reconnect your phone to the WiFi, open <code>10.0.0.1/admin/network</code>, and press Keep within 3 minutes.</li>
           </ol>
-          <p class="plain"><b>Wrong ID?</b> Do nothing. After 3 minutes the vendo goes back to no VLAN on its own, even after a power cut.</p>
-        </div>
-        <div class="shots">
-          <figure class="shot"><img src="guide/network-off.png" alt="Network page with VLAN off (untagged)" width="588" height="991" loading="lazy"></figure>
-          <figure class="shot"><img src="guide/network-vlan.png" alt="Network page with Use a VLAN set to Yes and a VLAN ID box" width="592" height="1025" loading="lazy"></figure>
+          <p class="plain"><b>Wrong ID?</b> Do nothing. After 3 minutes the vendo goes back on its own.</p>
         </div>
       </article>
     </div>
