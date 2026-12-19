@@ -219,7 +219,7 @@ a{color:var(--white);text-decoration:none}
         <p class="hero__tagline" style="max-width:44ch">About 15 minutes, all from your phone. No commands, no SSH.</p>
         <p style="margin:0;color:var(--muted);max-width:64ch">You need an Orange Pi One, a microSD card (8 GB or more), a USB-to-LAN adapter, an access point, and your coin slot already wired.</p>
         <div class="btns">
-          <a class="btn btn--primary glitch" href="https://drive.google.com/file/d/1sV74vT9MViBzz895iR0L1lvdKnBVA7F2/view?usp=sharing">Download the SD image ▸<span class="glitch__layer" aria-hidden="true">Download the SD image ▸</span></a>
+          <a class="btn btn--primary glitch" href="https://drive.google.com/file/d/1g4Xz-ge3GcRnOcYsU2YKPJrAcrv30voW/view?usp=sharing">Download the SD image ▸<span class="glitch__layer" aria-hidden="true">Download the SD image ▸</span></a>
         </div>
       </div>
     </header>
@@ -352,6 +352,18 @@ a{color:var(--white);text-decoration:none}
             <li>Reconnect your phone to the WiFi, open <code>10.0.0.1/admin/network</code>, and press Keep within 3 minutes.</li>
           </ol>
           <p class="plain"><b>Wrong ID?</b> Do nothing. After 3 minutes the vendo goes back on its own.</p>
+        </div>
+      </article>
+      <article class="gstep gstep--text">
+        <div>
+          <h3>One cable, no USB-LAN (switch setup)</h3>
+          <p>The Orange Pi's own LAN port goes to a switch hub, and your modem and access points plug into the same switch. No USB-to-LAN needed.</p>
+          <ol>
+            <li>Set each access point's customer WiFi to <b>VLAN 10</b>.</li>
+            <li>Flash the card and power on with no USB-to-LAN plugged in. The vendo sees there is none and uses VLAN 10 by itself.</li>
+            <li>When it's ready, connect your phone to the access point's WiFi and finish the setup as usual.</li>
+          </ol>
+          <p class="plain"><b>Your access points use another VLAN?</b> Set one of them to 10 for the setup. Then in admin, open Network and add your VLAN in <b>Customer VLANs on the internet port</b> next to 10 (for example <code>10, 20</code>). Press Try this setting, then Keep within 3 minutes. Both VLANs now work.</p>
         </div>
       </article>
     </div>
