@@ -188,6 +188,7 @@ a{color:var(--white);text-decoration:none}
         <li><a class="glitch" href="#specs">[02] Specs<span class="glitch__layer" aria-hidden="true">[02] Specs</span></a></li>
         <li><a class="glitch" href="#features">[03] Features<span class="glitch__layer" aria-hidden="true">[03] Features</span></a></li>
         <li><a class="glitch" href="guide.html">[04] Setup guide<span class="glitch__layer" aria-hidden="true">[04] Setup guide</span></a></li>
+        <li><a class="glitch" href="#updates">[05] Updates<span class="glitch__layer" aria-hidden="true">[05] Updates</span></a></li>
         <li><a class="glitch accent" href="#get">[&gt;] Get it<span class="glitch__layer" aria-hidden="true">[&gt;] Get it</span></a></li>
       </ul>
     </nav>
@@ -317,8 +318,39 @@ a{color:var(--white);text-decoration:none}
     </div>
   </section>
 
+  <section id="updates" class="section">
+    <p class="section-label" data-reveal="wipe">[05] // Updates</p>
+    <h2 data-reveal>Already running RustFi? <span class="red">Update in a minute.</span></h2>
+    <p class="sub" data-reveal style="--i:1">No reflashing. Your sales, rates, settings and license stay.</p>
+    <div class="boxes">
+      <div class="box" data-reveal="left" style="--i:0">
+        <h4>Latest: version 0.3.1</h4>
+        <p style="font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em;margin:0">Released 19 Dec 2026 &middot; 2.2 MB &middot; for RustFi 0.3.0 and newer</p>
+        <ul style="margin:4px 0 0;padding-left:18px;color:var(--muted);line-height:1.7">
+          <li>Live internet traffic graph on the admin home page.</li>
+          <li>Fleet (optional): your dashboard now shows month and year sales, CPU, memory, SD card, internet status and 30 days of sales history with CSV export.</li>
+          <li>Fleet page shows if the last report got through, and why not if it didn't.</li>
+          <li>Fleet pairing is one paste: the dashboard address fills itself in.</li>
+        </ul>
+        <div style="margin-top:6px"><a class="btn btn--primary glitch" href="https://pub-8b995fb7fee849c59ef197921150c19d.r2.dev/updates/0.3.1/rustfi-update-0.3.1-94801a3.rfu" download>Download update (.rfu) ▸<span class="glitch__layer" aria-hidden="true">Download update (.rfu) ▸</span></a></div>
+      </div>
+      <div class="box" data-reveal="right" style="--i:1">
+        <h4>How to install</h4>
+        <ol style="margin:0;padding-left:20px;color:var(--muted);line-height:1.7">
+          <li>Check your version: admin &rarr; Settings &rarr; Software update. It must say 0.3.0 or newer.</li>
+          <li>Download a backup first: Settings &rarr; Backup.</li>
+          <li>Under Software update, choose the <code>.rfu</code> file and press Install update.</li>
+          <li>Wait about a minute, then reload. It shows 0.3.1.</li>
+        </ol>
+        <p style="margin:0;color:var(--muted)"><b style="color:var(--white)">Which file do I need?</b> On 0.3.0 or newer: this update. Older vendo with no Software update section, or a new SD card: use the <a href="guide.html" style="color:var(--red)">SD image</a> instead.</p>
+      </div>
+    </div>
+    <p class="plain" data-reveal style="margin-top:22px"><b>Before you update.</b> It waits until no one is dropping coins, then restarts once; new customers can't connect for about a minute. Don't unplug the vendo while it updates. Only files signed by RustFi install, so a wrong or damaged file is refused and nothing changes. Get updates only from this page or from us. The update doesn't unlock a vendo: you still need your license key.</p>
+    <p class="note" data-reveal style="margin-top:12px;color:var(--faint);word-break:break-all">SHA-256 3aa383e2dc5d9bd5aadcf884ff4134cfb13928efd204cce2d8f277bec7eb830a</p>
+  </section>
+
   <section id="get" class="section">
-    <p class="section-label" data-reveal="wipe">[05] // Price</p>
+    <p class="section-label" data-reveal="wipe">[06] // Price</p>
     <h2 data-reveal>One license. <span class="red">No monthly fee.</span></h2>
     <div class="price-wrap">
       <div class="price-card" data-reveal="left">
@@ -340,7 +372,7 @@ a{color:var(--white);text-decoration:none}
   </section>
 
   <section class="section">
-    <p class="section-label" data-reveal="wipe">[06] // Straight talk</p>
+    <p class="section-label" data-reveal="wipe">[07] // Straight talk</p>
     <h2 data-reveal>So you know what you're buying.</h2>
     <div class="boxes">
       <div class="box" data-reveal="left" style="--i:0"><h4>New brand</h4><p>RustFi is new, so there are fewer tutorials and groups than the old names — for now. Message us and we'll help you set up.</p></div>
