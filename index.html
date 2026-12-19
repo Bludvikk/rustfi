@@ -324,15 +324,17 @@ a{color:var(--white);text-decoration:none}
     <p class="sub" data-reveal style="--i:1">No reflashing. Your sales, rates, settings and license stay.</p>
     <div class="boxes">
       <div class="box" data-reveal="left" style="--i:0">
-        <h4>Latest: version 0.3.1</h4>
+        <h4>Latest: version 0.3.3</h4>
         <p style="font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em;margin:0">Released 19 Dec 2026 &middot; 2.2 MB &middot; for RustFi 0.3.0 and newer</p>
         <ul style="margin:4px 0 0;padding-left:18px;color:var(--muted);line-height:1.7">
+          <li>Fix for one-cable (VLAN) setups that lost the internet after setup: the update finds the right internet port by itself.</li>
+          <li>Internet page lists every network port: which one has a cable, its address, and a warning if the vendo is looking at the wrong one.</li>
           <li>Live internet traffic graph on the admin home page.</li>
           <li>Fleet (optional): your dashboard now shows month and year sales, CPU, memory, SD card, internet status and 30 days of sales history with CSV export.</li>
           <li>Fleet page shows if the last report got through, and why not if it didn't.</li>
           <li>Fleet pairing is one paste: the dashboard address fills itself in.</li>
         </ul>
-        <div style="margin-top:6px"><a class="btn btn--primary glitch" href="https://pub-8b995fb7fee849c59ef197921150c19d.r2.dev/updates/0.3.1/rustfi-update-0.3.1-94801a3.rfu" download>Download update (.rfu) ▸<span class="glitch__layer" aria-hidden="true">Download update (.rfu) ▸</span></a></div>
+        <div style="margin-top:6px"><a class="btn btn--primary glitch" href="https://pub-8b995fb7fee849c59ef197921150c19d.r2.dev/updates/0.3.3/rustfi-update-0.3.3-3ffdfd2.rfu" download>Download update (.rfu) ▸<span class="glitch__layer" aria-hidden="true">Download update (.rfu) ▸</span></a></div>
       </div>
       <div class="box" data-reveal="right" style="--i:1">
         <h4>How to install</h4>
@@ -340,13 +342,13 @@ a{color:var(--white);text-decoration:none}
           <li>Check your version: admin &rarr; Settings &rarr; Software update. It must say 0.3.0 or newer.</li>
           <li>Download a backup first: Settings &rarr; Backup.</li>
           <li>Under Software update, choose the <code>.rfu</code> file and press Install update.</li>
-          <li>Wait about a minute, then reload. It shows 0.3.1.</li>
+          <li>Wait about a minute, then reload. It shows 0.3.3.</li>
         </ol>
         <p style="margin:0;color:var(--muted)"><b style="color:var(--white)">Which file do I need?</b> On 0.3.0 or newer: this update. Older vendo with no Software update section, or a new SD card: use the <a href="guide.html" style="color:var(--red)">SD image</a> instead.</p>
       </div>
     </div>
     <p class="plain" data-reveal style="margin-top:22px"><b>Before you update.</b> It waits until no one is dropping coins, then restarts once; new customers can't connect for about a minute. Don't unplug the vendo while it updates. Only files signed by RustFi install, so a wrong or damaged file is refused and nothing changes. Get updates only from this page or from us. The update doesn't unlock a vendo: you still need your license key.</p>
-    <p class="note" data-reveal style="margin-top:12px;color:var(--faint);word-break:break-all">SHA-256 3aa383e2dc5d9bd5aadcf884ff4134cfb13928efd204cce2d8f277bec7eb830a</p>
+    <p class="note" data-reveal style="margin-top:12px;color:var(--faint);word-break:break-all">SHA-256 87f7931ff746fcd261bd24ca1091bca78752a1c16995b1c1ba987ca7336c49f6</p>
   </section>
 
   <section id="get" class="section">
