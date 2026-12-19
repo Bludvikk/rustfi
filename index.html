@@ -136,6 +136,20 @@ a{color:var(--white);text-decoration:none}
 .switch{border-left:3px solid var(--red);padding:4px 0 4px 20px;color:var(--muted);line-height:1.6;max-width:72ch}
 .switch b{color:var(--white)}
 
+/* fleet screenshots */
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.4fr);gap:16px;align-items:start}
+.shot{margin:0;display:flex;flex-direction:column;gap:10px}
+.shot--wide{grid-column:1/-1}
+.shot a{display:block;background:var(--red);padding:1px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);transition:background .2s}
+.shot a:hover{background:var(--white)}
+.shot img{display:block;width:100%;height:auto;background:var(--black);clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,0 100%)}
+.shot figcaption{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--faint)}
+.shot figcaption b{color:var(--red);font-weight:400}
+@media (width<=600px){.shots{grid-template-columns:minmax(0,1fr) minmax(0,.7fr)}.shot--vendo{grid-column:1/-1}}
+.fleet-deal{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.fleet-deal .tag{font-family:var(--display);font-weight:900;font-size:clamp(40px,5vw,56px);line-height:1;text-transform:uppercase}
+.fleet-deal .tag small{font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:.08em;color:var(--red);margin-left:8px}
+
 /* price */
 .price-wrap{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-start}
 .price-card{flex:320px;max-width:440px;background:var(--red);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%);padding:1px}
@@ -187,8 +201,9 @@ a{color:var(--white);text-decoration:none}
         <li><a class="glitch" href="#why">[01] Why Rust<span class="glitch__layer" aria-hidden="true">[01] Why Rust</span></a></li>
         <li><a class="glitch" href="#specs">[02] Specs<span class="glitch__layer" aria-hidden="true">[02] Specs</span></a></li>
         <li><a class="glitch" href="#features">[03] Features<span class="glitch__layer" aria-hidden="true">[03] Features</span></a></li>
-        <li><a class="glitch" href="guide.html">[04] Setup guide<span class="glitch__layer" aria-hidden="true">[04] Setup guide</span></a></li>
-        <li><a class="glitch" href="#updates">[05] Updates<span class="glitch__layer" aria-hidden="true">[05] Updates</span></a></li>
+        <li><a class="glitch" href="#fleet">[04] Fleet<span class="glitch__layer" aria-hidden="true">[04] Fleet</span></a></li>
+        <li><a class="glitch" href="guide.html">[05] Setup guide<span class="glitch__layer" aria-hidden="true">[05] Setup guide</span></a></li>
+        <li><a class="glitch" href="#updates">[06] Updates<span class="glitch__layer" aria-hidden="true">[06] Updates</span></a></li>
         <li><a class="glitch accent" href="#get">[&gt;] Get it<span class="glitch__layer" aria-hidden="true">[&gt;] Get it</span></a></li>
       </ul>
     </nav>
@@ -291,7 +306,7 @@ a{color:var(--white);text-decoration:none}
       <div class="box" data-reveal style="--i:2"><h4>One-tap backup</h4><p>Save and restore your rates, vouchers and sales to one file.</p></div>
       <div class="box" data-reveal style="--i:0"><h4>Guided setup</h4><p>First start walks you through password, rates, coin slot and internet, all on your phone.</p></div>
       <div class="box" data-reveal style="--i:1"><h4>Update from your phone</h4><p>Install updates from the admin page, no reflashing. Only files signed by RustFi install.</p></div>
-      <div class="box" data-reveal style="--i:2"><h4>Remote monitoring</h4><p>Optional add-on: check sales and every vendo from anywhere. Ask us.</p></div>
+      <div class="box" data-reveal style="--i:2"><h4>Remote monitoring</h4><p>See every vendo's sales and health from anywhere with <a href="#fleet" style="color:var(--red)">Fleet</a>. ₱200 once, free with 5 licenses.</p></div>
       <div class="box" data-reveal style="--i:0"><h4>Random MAC fix</h4><p>Phones that change their MAC address keep their time, with nothing to type. Time runs on one phone at a time, never two.</p></div>
       <div class="box" data-reveal style="--i:1"><h4>Dual band &amp; extenders</h4><p>Customers move between 2.4 GHz, 5 GHz and extenders and their time follows them, with a short code as a backup.</p></div>
       <div class="box" data-reveal style="--i:2"><h4>Time validity</h4><p>Unused time expires after twice its length, after hours you set, or never. You decide, even per rate.</p></div>
@@ -299,8 +314,41 @@ a{color:var(--white);text-decoration:none}
     <p class="switch" data-reveal style="margin-top:24px"><b>Want a custom portal design?</b> <a href="https://www.facebook.com/Damseppe/" style="color:var(--red)">Message us</a> and we'll make one for your vendo.</p>
   </section>
 
+  <section id="fleet" class="section">
+    <p class="section-label" data-reveal="wipe">[04] // Fleet</p>
+    <h2 data-reveal>All your vendos. <span class="red">One screen.</span></h2>
+    <p class="sub" data-reveal style="--i:1">Fleet shows every vendo you own on your phone, from anywhere: today's sales, who's online, and anything that needs you.</p>
+    <div class="shots">
+      <figure class="shot shot--wide" data-reveal>
+        <a href="fleet/fleet-overview.png"><img src="fleet/fleet-overview.png" width="1920" height="1524" loading="lazy" alt="Fleet overview: sales today, this week, month and year for 5 vendos, 4 of 5 online, and a card for each vendo"></a>
+        <figcaption><b>01</b> · Every vendo at a glance · sample data</figcaption>
+      </figure>
+      <figure class="shot shot--vendo" data-reveal="left" style="--i:1">
+        <a href="fleet/fleet-vendo.png"><img src="fleet/fleet-vendo.png" width="1920" height="1814" loading="lazy" alt="One vendo in Fleet: sales, internet status, devices online, CPU, memory, SD card, temperature and a 30-day sales chart"></a>
+        <figcaption><b>02</b> · One vendo: sales, health, 30-day chart</figcaption>
+      </figure>
+      <figure class="shot" data-reveal="right" style="--i:2">
+        <a href="fleet/fleet-phone.png"><img src="fleet/fleet-phone.png" width="780" height="1882" loading="lazy" alt="Fleet on a phone"></a>
+        <figcaption><b>03</b> · On your phone</figcaption>
+      </figure>
+    </div>
+    <div class="boxes" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+      <div class="box" data-reveal style="--i:0"><h4>Sales anywhere</h4><p>Today, this week, this month and this year, for each vendo and all of them together. Save it as a spreadsheet file (CSV).</p></div>
+      <div class="box" data-reveal style="--i:1"><h4>Know when one is down</h4><p>See which vendos are online, which stopped reporting, and when each was last seen.</p></div>
+      <div class="box" data-reveal style="--i:2"><h4>Health check</h4><p>CPU, memory, SD card, temperature and internet, so you fix problems before customers complain.</p></div>
+      <div class="box" data-reveal style="--i:0"><h4>Load reminders</h4><p>See when each vendo's internet load runs out, with a warning a week before.</p></div>
+      <div class="box" data-reveal style="--i:1"><h4>Read only, private</h4><p>Fleet only watches. It can't change your vendos, and it never sees your customers' data.</p></div>
+      <div class="box" data-reveal style="--i:2"><h4>Off until you want it</h4><p>Your vendo works fully offline without it. Turn it on with one code on the vendo's Fleet page.</p></div>
+    </div>
+    <div class="fleet-deal" data-reveal>
+      <span class="tag">₱200<small>one-time</small></span>
+      <span class="tag red">Free<small style="color:var(--white)">with 5 licenses</small></span>
+      <a class="btn btn--primary glitch" href="https://www.facebook.com/Damseppe/">Get Fleet ▸<span class="glitch__layer" aria-hidden="true">Get Fleet ▸</span></a>
+    </div>
+  </section>
+
   <section class="section">
-    <p class="section-label" data-reveal="wipe">[04] // Up in minutes</p>
+    <p class="section-label" data-reveal="wipe">[05] // Up in minutes</p>
     <h2 data-reveal>No commands. No SSH.</h2>
     <p class="sub" data-reveal style="--i:1">The vendo sets itself up, and you finish from your phone.</p>
     <div class="steps">
@@ -319,7 +367,7 @@ a{color:var(--white);text-decoration:none}
   </section>
 
   <section id="updates" class="section">
-    <p class="section-label" data-reveal="wipe">[05] // Updates</p>
+    <p class="section-label" data-reveal="wipe">[06] // Updates</p>
     <h2 data-reveal>Already running RustFi? <span class="red">Update in a minute.</span></h2>
     <p class="sub" data-reveal style="--i:1">No reflashing. Your sales, rates, settings and license stay.</p>
     <div class="boxes">
@@ -351,7 +399,7 @@ a{color:var(--white);text-decoration:none}
   </section>
 
   <section id="get" class="section">
-    <p class="section-label" data-reveal="wipe">[06] // Price</p>
+    <p class="section-label" data-reveal="wipe">[07] // Price</p>
     <h2 data-reveal>One license. <span class="red">No monthly fee.</span></h2>
     <div class="price-wrap">
       <div class="price-card" data-reveal="left">
@@ -368,12 +416,25 @@ a{color:var(--white);text-decoration:none}
           <a class="btn btn--primary glitch" href="https://www.facebook.com/Damseppe/">Get a license ▸<span class="glitch__layer" aria-hidden="true">Get a license ▸</span></a>
         </div>
       </div>
+      <div class="price-card" data-reveal="left" style="--i:1">
+        <div class="price-card__in">
+          <div class="amt">₱200<small> / owner</small></div>
+          <div class="once">Fleet monitoring · free with 5 licenses</div>
+          <ul>
+            <li>See all your vendos from anywhere</li>
+            <li>Pay once, for all your vendos</li>
+            <li>Free when you buy 5 licenses</li>
+            <li>Optional: vendos work fine without it</li>
+          </ul>
+          <a class="btn glitch" href="#fleet">See Fleet ▸<span class="glitch__layer" aria-hidden="true">See Fleet ▸</span></a>
+        </div>
+      </div>
       <p class="switch" data-reveal="right" style="--i:1">Want to try first? Get a <a href="trial.html" style="color:var(--red)">free 2-day key online</a> in a minute. To buy, pay by GCash and you get a key that activates the vendo for good — no subscription, and it works even with no internet.</p>
     </div>
   </section>
 
   <section class="section">
-    <p class="section-label" data-reveal="wipe">[07] // Straight talk</p>
+    <p class="section-label" data-reveal="wipe">[08] // Straight talk</p>
     <h2 data-reveal>So you know what you're buying.</h2>
     <div class="boxes">
       <div class="box" data-reveal="left" style="--i:0"><h4>New brand</h4><p>RustFi is new, so there are fewer tutorials and groups than the old names — for now. Message us and we'll help you set up.</p></div>
