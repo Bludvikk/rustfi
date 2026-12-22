@@ -373,18 +373,20 @@ a{color:var(--white);text-decoration:none}
     <p class="sub" data-reveal style="--i:1">No reflashing. Your sales, rates, settings and license stay.</p>
     <div class="boxes">
       <div class="box" data-reveal="left" style="--i:0">
-        <h4>Latest: version 0.4.0</h4>
+        <h4>Latest: version 0.5.1</h4>
         <p style="font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em;margin:0">Released 22 Dec 2026 &middot; 2.4 MB &middot; for RustFi 0.3.0 and newer &middot; everything since 0.3.0 in one file</p>
         <ul style="margin:4px 0 0;padding-left:18px;color:var(--muted);line-height:1.7">
+          <li><b style="color:var(--white)">Gaming priority (new).</b> Mobile Legends, Call of Duty Mobile, Free Fire, PUBG Mobile and more go first when the internet is busy. Set your whole-vendo speed caps under Bandwidth first. You can edit the game ports.</li>
           <li><b style="color:var(--white)">Credit (new).</b> Customers can save coins as credit, use part of it now and the rest any time. Credit never expires. They can also turn it into a voucher for a friend.</li>
           <li><b style="color:var(--white)">Points (new).</b> Coins earn points, and points buy free time. You set how many pesos make a point, and the reward.</li>
           <li><b style="color:var(--white)">Auto pause.</b> Pause a customer's time when their phone leaves the WiFi, after the minutes you set. They tap Resume when they're back. You can also pause everyone while the internet is down; their time starts again by itself.</li>
           <li><b style="color:var(--white)">Insert Coin music and your own sounds.</b> A tune plays on the customer's phone while the coin slot is open. Upload your own sounds for Insert Coin, coin dropped and time started.</li>
           <li><b style="color:var(--white)">Internet port fixes.</b> If the saved internet port is missing, the vendo finds the built-in one by itself, at startup and when you update. This fixes vendos stuck on "No internet" after setup.</li>
-          <li><b style="color:var(--white)">Port list, live traffic and CPU load.</b> The Internet page lists every network port and warns you if the wrong one is set. The admin home page shows live internet traffic and CPU load. Credit, points and auto pause are off until you turn them on in Settings.</li>
+          <li><b style="color:var(--white)">Coin fix.</b> If the vendo's clock was corrected just after a customer tapped Done, the next coins could go to that customer. Fixed.</li>
+          <li><b style="color:var(--white)">Port list, live traffic and CPU load.</b> The Internet page lists every network port and warns you if the wrong one is set. The admin home page shows live internet traffic and CPU load. Gaming priority, credit, points and auto pause are off until you turn them on in Settings.</li>
           <li><b style="color:var(--white)">Better Fleet (optional).</b> Month and year sales, vendo health, 30 days of sales history with CSV export, and one-paste pairing.</li>
         </ul>
-        <div style="margin-top:6px"><a class="btn btn--primary glitch" href="https://pub-8b995fb7fee849c59ef197921150c19d.r2.dev/updates/0.4.0/rustfi-update-0.4.0-b7b37fe.rfu" download>Download update (.rfu) ▸<span class="glitch__layer" aria-hidden="true">Download update (.rfu) ▸</span></a></div>
+        <div style="margin-top:6px"><a class="btn btn--primary glitch" href="https://pub-8b995fb7fee849c59ef197921150c19d.r2.dev/updates/0.5.1/rustfi-update-0.5.1-aee510d.rfu" download>Download update (.rfu) ▸<span class="glitch__layer" aria-hidden="true">Download update (.rfu) ▸</span></a></div>
       </div>
       <div class="box" data-reveal="right" style="--i:1">
         <h4>How to install</h4>
@@ -392,13 +394,13 @@ a{color:var(--white);text-decoration:none}
           <li>Check your version: admin &rarr; Settings &rarr; Software update. It must say 0.3.0 or newer.</li>
           <li>Download a backup first: Settings &rarr; Backup.</li>
           <li>Under Software update, choose the <code>.rfu</code> file and press Install update.</li>
-          <li>Wait about a minute, then reload. It shows 0.4.0.</li>
+          <li>Wait about a minute, then reload. It shows 0.5.1.</li>
         </ol>
         <p style="margin:0;color:var(--muted)"><b style="color:var(--white)">Which file do I need?</b> On 0.3.0 or newer: this update. Older vendo with no Software update section, or a new SD card: use the <a href="guide.html" style="color:var(--red)">SD image</a> instead.</p>
       </div>
     </div>
     <p class="plain" data-reveal style="margin-top:22px"><b>Before you update.</b> Have more than one vendo? Update one first and check it before the rest. It waits until no one is dropping coins, then restarts once; new customers can't connect for about a minute. Don't unplug the vendo while it updates. Only files signed by RustFi install, so a wrong or damaged file is refused and nothing changes. Get updates only from this page or from us. The update doesn't unlock a vendo: you still need your license key.</p>
-    <p class="note" data-reveal style="margin-top:12px;color:var(--faint);word-break:break-all">SHA-256 36c87746aa6ce003fb4e1790800e78c21d16719fa1ccf9cf7036bc95c1fadf4b</p>
+    <p class="note" data-reveal style="margin-top:12px;color:var(--faint);word-break:break-all">SHA-256 d50bdb7956d8032feff94a48409acf57a49b6fbf797e1c6e4bf8e8f9b187616a</p>
   </section>
 
   <section id="get" class="section">
